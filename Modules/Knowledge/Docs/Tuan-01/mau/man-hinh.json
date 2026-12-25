@@ -1,0 +1,62 @@
+{
+  "index": {
+    "articles": [
+      {
+        "id": 41,
+        "title": "Hướng dẫn xin cấp lại thẻ",
+        "topic_id": 12,
+        "topic_name": "Thẻ nhân viên",
+        "status": "draft",
+        "version_number": 1
+      }
+    ],
+    "parents": [
+      {
+        "id": 11,
+        "name": "Hành chính",
+        "parent_id": null
+      },
+      {
+        "id": 12,
+        "name": "Thẻ nhân viên",
+        "parent_id": 11
+      }
+    ],
+    "canCreateTopic": true,
+    "canCreateArticle": true,
+    "topicKey": "19f47568-b37a-49b1-8ea3-a40e99a8cc03"
+  },
+  "create": {
+    "topics": [
+      {
+        "id": 11,
+        "name": "Hành chính",
+        "parent_id": null
+      },
+      {
+        "id": 12,
+        "name": "Thẻ nhân viên",
+        "parent_id": 11
+      }
+    ],
+    "idempotencyKey": "5dd12fd3-90da-4915-a813-a8095bb85c98"
+  },
+  "show": {
+    "article": {
+      "id": 41,
+      "title": "Hướng dẫn xin cấp lại thẻ",
+      "topic_id": 12,
+      "topic_name": "Thẻ nhân viên",
+      "status": "draft",
+      "version_number": 1,
+      "content": "## Chuẩn bị\nGhi lại mã nhân viên.\n\n## Liên hệ\nGửi yêu cầu cho bộ phận hành chính."
+    }
+  },
+  "readerIndex": {
+    "articles": [],
+    "parents": [],
+    "canCreateTopic": false,
+    "canCreateArticle": false,
+    "topicKey": null
+  }
+}
