@@ -27,6 +27,14 @@
         </nav>
         @include('knowledge::articles.render')
     @endisset
+    @if (isset($article['versions']) && $article['version_number'] == $article['versions'][0] && ($article['status'] ?? null) === 'draft')
+        <form method="post" action="{{ route('modules.knowledge.reviews.submit', $article['id']) }}">
+            @csrf
+            <input type="hidden" name="version" value="{{ $article['version_number'] }}">
+            @include('knowledge::partials.request-key', ['newKey' => (string) \Illuminate\Support\Str::uuid()])
+            <button>Gửi duyệt</button>
+        </form>
+    @endif
     <details><summary>Markdown gốc</summary><pre>{{ $article['content'] }}</pre></details>
 </article>
 @endsection

@@ -4,6 +4,7 @@ use App\Training\Routes as ExampleRoutes;
 use Illuminate\Support\Facades\Route;
 use Modules\Knowledge\Http\Controllers\ArticleController;
 use Modules\Knowledge\Http\Controllers\AttachmentController;
+use Modules\Knowledge\Http\Controllers\SubmitReviewController;
 use Modules\Knowledge\Http\Controllers\TopicController;
 
 // Scanner lõi đã bọc web + module.active:Knowledge.
@@ -26,6 +27,9 @@ Route::middleware(['auth', 'can:access Knowledge', \Modules\Knowledge\Http\Middl
         Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
         Route::get('/articles/{article}', [ArticleController::class, 'show'])
             ->where('article', '[1-9][0-9]{0,17}')->name('articles.show');
+        Route::get('/reviews', [SubmitReviewController::class, 'index'])->name('reviews.index');
+        Route::post('/articles/{article}/submit', [SubmitReviewController::class, 'store'])
+            ->where('article', '[1-9][0-9]{0,17}')->name('reviews.submit');
     });
 
 ExampleRoutes::register('Knowledge', 'knowledge');

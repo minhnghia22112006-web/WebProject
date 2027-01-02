@@ -16,6 +16,7 @@ class AuditWriter
             'attachment.revoked' => ['attachment', 'revoked'],
             'topic.created' => ['topic', 'active'],
             'article.draft_revised', 'article.draft_created' => ['article', 'draft'],
+            'article.submitted' => ['article', 'pending'],
             default => throw new InvalidArgumentException("Sự kiện không hợp lệ: $event"),
         };
 
@@ -28,7 +29,7 @@ class AuditWriter
             'subject_id' => $subjectId,
             'request_key' => $requestKey,
             'from_status' => match ($event) {
-                'article.draft_revised' => 'draft',
+                'article.draft_revised', 'article.submitted' => 'draft',
                 'attachment.revised', 'attachment.revoked' => 'active',
                 default => null,
             },
